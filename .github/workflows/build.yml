@@ -132,7 +132,7 @@ jobs:
 
           ### 📝 更新日志
 
-          详见 [commit 记录](https://github.com/gypg/ai-accounting-new/commits/main)
+          详见 [commit 记录](https://github.com/BlueIs-A2ul/BillCatcher/commits/main)
         draft: false
         prerelease: false
       env:
