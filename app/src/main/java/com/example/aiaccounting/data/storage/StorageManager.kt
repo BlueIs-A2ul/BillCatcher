@@ -8,11 +8,11 @@ import java.io.File
 
 /**
  * 存储管理器 - 管理应用数据存储位置
- * 所有数据存储在 /sdcard/AIAccounting/ 或 /storage/emulated/0/AIAccounting/ 目录下
+ * 所有数据存储在 /sdcard/BillCatcher/ 或 /storage/emulated/0/BillCatcher/ 目录下
  */
 object StorageManager {
 
-    private const val APP_FOLDER_NAME = "AIAccounting"
+    private const val APP_FOLDER_NAME = "BillCatcher"
     private const val TAG = "StorageManager"
 
     /**
@@ -50,7 +50,7 @@ object StorageManager {
     }
 
     /**
-     * 获取数据库目录 /sdcard/AIAccounting/database/
+     * 获取数据库目录 /sdcard/BillCatcher/database/
      */
     fun getDatabaseDirectory(): File {
         val dbDir = File(getAppRootDirectory(), "database")
@@ -71,7 +71,7 @@ object StorageManager {
     }
 
     /**
-     * 获取SharedPreferences目录 /sdcard/AIAccounting/prefs/
+     * 获取SharedPreferences目录 /sdcard/BillCatcher/prefs/
      */
     fun getPrefsDirectory(): File {
         val prefsDir = File(getAppRootDirectory(), "prefs")
@@ -82,7 +82,7 @@ object StorageManager {
     }
 
     /**
-     * 获取备份目录 /sdcard/AIAccounting/backups/
+     * 获取备份目录 /sdcard/BillCatcher/backups/
      */
     fun getBackupDirectory(): File {
         val backupDir = File(getAppRootDirectory(), "backups")
@@ -93,7 +93,7 @@ object StorageManager {
     }
 
     /**
-     * 获取导出目录 /sdcard/AIAccounting/exports/
+     * 获取导出目录 /sdcard/BillCatcher/exports/
      */
     fun getExportDirectory(): File {
         val exportDir = File(getAppRootDirectory(), "exports")
@@ -104,7 +104,7 @@ object StorageManager {
     }
 
     /**
-     * 获取日志目录 /sdcard/AIAccounting/logs/
+     * 获取日志目录 /sdcard/BillCatcher/logs/
      */
     fun getLogsDirectory(): File {
         val logsDir = File(getAppRootDirectory(), "logs")
@@ -115,7 +115,7 @@ object StorageManager {
     }
 
     /**
-     * 获取缓存目录 /sdcard/AIAccounting/cache/
+     * 获取缓存目录 /sdcard/BillCatcher/cache/
      */
     fun getCacheDirectory(): File {
         val cacheDir = File(getAppRootDirectory(), "cache")

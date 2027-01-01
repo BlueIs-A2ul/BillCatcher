@@ -24,4 +24,7 @@
     
     <color name="divider">#FFE7E0EC</color>
     <color name="card_background">#FFF7F2FA</color>
+
+    <!-- 应用图标自适应背景色 -->
+    <color name="ic_launcher_background">#FF1B365D</color>
 </resources>

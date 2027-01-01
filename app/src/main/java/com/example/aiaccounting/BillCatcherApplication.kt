@@ -10,7 +10,7 @@ import dagger.hilt.android.HiltAndroidApp
 import dagger.hilt.components.SingletonComponent
 
 @HiltAndroidApp
-class AIAccountingApplication : Application() {
+class BillCatcherApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         installCrashLogging()

@@ -7,7 +7,7 @@ import java.io.File
 
 /**
  * 外部存储的 SharedPreferences 实现
- * 数据存储在 /sdcard/AIAccounting/prefs/ 目录下
+ * 数据存储在 /sdcard/BillCatcher/prefs/ 目录下
  */
 class ExternalSharedPreferences private constructor(
     private val prefsDir: File,

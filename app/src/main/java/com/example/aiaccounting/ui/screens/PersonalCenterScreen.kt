@@ -1247,7 +1247,7 @@ private fun HelpFeedbackDialog(
                         // 发送邮件反馈
                         val intent = Intent(Intent.ACTION_SENDTO).apply {
                             data = Uri.parse("mailto:")
-                            putExtra(Intent.EXTRA_SUBJECT, "AI记账 - 意见反馈")
+                            putExtra(Intent.EXTRA_SUBJECT, "账单捕手 - 意见反馈")
                         }
                         context.startActivity(intent)
                         onDismiss()
@@ -1374,7 +1374,7 @@ private fun AboutDialog(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("AI记账")
+                Text("账单捕手")
                 Text(
                     "版本 $versionName",
                     style = MaterialTheme.typography.bodyMedium,

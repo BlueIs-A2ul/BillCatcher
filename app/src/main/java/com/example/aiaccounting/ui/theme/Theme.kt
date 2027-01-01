@@ -172,7 +172,7 @@ private val AmoledDarkColorScheme = darkColorScheme(
 )
 
 @Composable
-fun AIAccountingTheme(
+fun BillCatcherTheme(
 	themeSetting: String = "system",
 	uiScalePreferences: com.example.aiaccounting.data.local.prefs.UiScalePreferences = com.example.aiaccounting.data.local.prefs.UiScalePreferences(),
 	dynamicColor: Boolean = true,

@@ -526,8 +526,8 @@ fun AboutDialog(
         },
         text = {
             Column {
-                Text(text = "记账APP v${BuildConfig.VERSION_NAME}", fontSize = 14.sp, color = Color(0xFF0D1B2E))
-                Text(text = "AI智能记账，让生活更简单", fontSize = 12.sp, color = Color(0xFF656D78))
+                Text(text = "账单捕手 v${BuildConfig.VERSION_NAME}", fontSize = 14.sp, color = Color(0xFF0D1B2E))
+                Text(text = "家庭收支票据识别与预算提醒智能体", fontSize = 12.sp, color = Color(0xFF656D78))
             }
         },
         confirmButton = {

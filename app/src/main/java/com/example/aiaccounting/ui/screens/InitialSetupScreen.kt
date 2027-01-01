@@ -122,14 +122,14 @@ fun WelcomeStep() {
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = "欢迎使用AI记账",
+            text = "欢迎使用账单捕手",
             style = MaterialTheme.typography.headlineMedium
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "AI记账是一款智能记账应用，支持自然语言输入、多账户管理、详细统计等功能。\n\n让我们花几分钟时间完成初始设置。",
+            text = "账单捕手是一款面向家庭的智能记账应用，支持票据拍照识别、自然语言与语音记账、多账本管理、本地加密存储和动态预算提醒等功能。\n\n让我们花几分钟时间完成初始设置。",
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -340,7 +340,7 @@ fun CompleteStep(onSetupComplete: () -> Unit) {
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "您已完成初始设置，现在可以开始使用AI记账了。\n\n试试在AI助手页面输入：\"午饭花了35元\"，体验智能记账！",
+            text = "您已完成初始设置，现在可以开始使用账单捕手了。\n\n试试在AI助手页面输入：\"午饭花了35元\"，体验智能记账！",
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant

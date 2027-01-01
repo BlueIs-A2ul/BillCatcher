@@ -20,7 +20,7 @@ import com.example.aiaccounting.logging.AppLogLogger
 import com.example.aiaccounting.security.SecurityManager
 import com.example.aiaccounting.ui.navigation.AppNavigation
 import com.example.aiaccounting.ui.navigation.Screen
-import com.example.aiaccounting.ui.theme.AIAccountingTheme
+import com.example.aiaccounting.ui.theme.BillCatcherTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -70,7 +70,7 @@ class MainActivity : ComponentActivity() {
  // 读取当前UI缩放设置
  val uiScalePreferences = remember(uiScaleKey) { appStateManager.getUiScalePreferences() }
 
- AIAccountingTheme(
+ BillCatcherTheme(
  themeSetting = themeSetting,
  uiScalePreferences = uiScalePreferences
  ) {

@@ -1,12 +1,12 @@
 <resources>
-    <string name="app_name">AI记账</string>
+    <string name="app_name">账单捕手</string>
     
     <!-- 小组件描述 -->
-    <string name="widget_description_1x1">AI记账 - 快速记账按钮</string>
-    <string name="widget_description_2x1">AI记账 - 显示时间结余</string>
-    <string name="widget_description_3x1">AI记账 - 显示时间收支</string>
-    <string name="widget_description_3x2">AI记账 - 显示收支详情</string>
-    <string name="widget_description_4x3">AI记账 - 显示完整信息</string>
+    <string name="widget_description_1x1">账单捕手 - 快速记账按钮</string>
+    <string name="widget_description_2x1">账单捕手 - 显示时间结余</string>
+    <string name="widget_description_3x1">账单捕手 - 显示时间收支</string>
+    <string name="widget_description_3x2">账单捕手 - 显示收支详情</string>
+    <string name="widget_description_4x3">账单捕手 - 显示完整信息</string>
     
     <!-- HomeScreen 需要的字符串 -->
     <string name="total_income">总收入</string>

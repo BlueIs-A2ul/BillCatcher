@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
@@ -548,10 +549,10 @@ fun SettingsScreen(
     if (showAboutDialog) {
         AlertDialog(
             onDismissRequest = { showAboutDialog = false },
-            title = { Text("关于 AI 记账") },
+            title = { Text("关于账单捕手") },
             text = {
                 Column {
-                    Text("AI记账是一款智能的个人财务管理应用。")
+                    Text("账单捕手是一款面向家庭的智能记账应用，支持票据识别、自然语言与语音记账、本地加密存储和动态预算提醒。")
                     Spacer(modifier = Modifier.height(8.dp))
                     Text("版本：${BuildConfig.VERSION_NAME}")
                     Spacer(modifier = Modifier.height(8.dp))
@@ -591,7 +592,7 @@ fun SettingsScreen(
             title = { Text("公告") },
             text = {
                 Column {
-                    Text("欢迎使用 AI 记账！")
+                    Text("欢迎使用账单捕手！")
                     Spacer(modifier = Modifier.height(8.dp))
                     Text("• 新增AI智能记账功能")
                     Text("• 优化界面设计")
@@ -782,14 +783,14 @@ fun SettingsGridItem(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding((16 * cardScale).dp),
+                .padding((12 * cardScale).dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             // 图标
             Box(
                 modifier = Modifier
-                    .size((48 * cardScale).dp)
-                    .clip(RoundedCornerShape((12 * cardScale).dp))
+                    .size((36 * cardScale).dp)
+                    .clip(RoundedCornerShape((10 * cardScale).dp))
                     .background(iconBackgroundColor.copy(alpha = 0.3f)),
                 contentAlignment = Alignment.Center
             ) {
@@ -797,24 +798,29 @@ fun SettingsGridItem(
                     imageVector = icon,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size((24 * cardScale).dp)
+                    modifier = Modifier.size((20 * cardScale).dp)
                 )
             }
 
-            Spacer(modifier = Modifier.width((12 * cardScale).dp))
+            Spacer(modifier = Modifier.width((8 * cardScale).dp))
 
             // 文字内容
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    fontSize = (16 * fontScale).sp,
+                    fontSize = (14 * fontScale).sp,
                     fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = subtitle,
                     fontSize = (12 * fontScale).sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
 
@@ -823,7 +829,7 @@ fun SettingsGridItem(
                 imageVector = Icons.Default.ChevronRight,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(16.dp)
             )
         }
     }

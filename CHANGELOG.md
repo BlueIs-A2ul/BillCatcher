@@ -7,6 +7,22 @@
 
 ---
 
+## [1.8.8] - 2027-01-01
+
+### 品牌升级
+- 应用更名为「账单捕手」（BillCatcher）
+  - 更换应用图标、登录页 Logo 与启动页文案
+  - 更新应用名称、小组件描述与通知图标
+  - 重命名 Application/Theme 为 `BillCatcherApplication` / `BillCatcherTheme`
+  - 外部数据目录由 `AIAccounting/` 调整为 `BillCatcher/`
+
+### 界面修复
+- 修复设置页两列卡片标题折行问题
+  - 调整卡片内边距、图标、箭头尺寸与标题字号
+  - 标题强制单行显示，超长省略；副标题最多两行
+
+---
+
 ## [Unreleased]
 
 ### 文档改进

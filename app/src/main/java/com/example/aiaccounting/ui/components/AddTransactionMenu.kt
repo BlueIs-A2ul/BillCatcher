@@ -24,14 +24,14 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 
 /**
- * 底部弹出菜单 - AI记账和手动记账选项
+ * 底部弹出菜单 - AI 智能记账和手动记账选项
  * 毛玻璃效果，不完全覆盖屏幕
  */
 @Composable
 fun AddTransactionMenu(
     isVisible: Boolean,
     onDismiss: () -> Unit,
-    onAIAccounting: () -> Unit,
+    onAIAssistant: () -> Unit,
     onManualAccounting: () -> Unit
 ) {
     if (isVisible) {
@@ -105,7 +105,7 @@ fun AddTransactionMenu(
 
                         Spacer(modifier = Modifier.height(36.dp))
 
-                        // AI记账选项
+                        // AI 智能记账选项
                         MenuOptionCard(
                             icon = Icons.Default.SmartToy,
                             title = "AI 智能记账",
@@ -113,7 +113,7 @@ fun AddTransactionMenu(
                             iconBackground = MaterialTheme.colorScheme.primary,
                             onClick = {
                                 onDismiss()
-                                onAIAccounting()
+                                onAIAssistant()
                             }
                         )
 

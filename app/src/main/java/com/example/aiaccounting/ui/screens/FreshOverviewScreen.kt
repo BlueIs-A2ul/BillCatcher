@@ -104,7 +104,7 @@ fun FreshOverviewScreen(
     AddTransactionMenu(
         isVisible = showAddMenu,
         onDismiss = { showAddMenu = false },
-        onAIAccounting = {
+        onAIAssistant = {
             viewModel.logOverviewEntrySelected(theme = "fresh_sci", entry = "ai_accounting")
             onNavigateToAI()
         },

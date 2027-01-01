@@ -91,7 +91,7 @@ fun OverviewScreen(
     AddTransactionMenu(
         isVisible = showAddMenu,
         onDismiss = { showAddMenu = false },
-        onAIAccounting = {
+        onAIAssistant = {
             viewModel.logOverviewEntrySelected(theme = "default", entry = "ai_accounting")
             onNavigateToAI()
         },

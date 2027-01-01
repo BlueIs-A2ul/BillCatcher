@@ -15,5 +15,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AIAccounting"
+rootProject.name = "BillCatcher"
 include(":app")

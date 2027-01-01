@@ -8,7 +8,7 @@
     android:maxResizeHeight="60dp"
     android:updatePeriodMillis="60000"
     android:description="@string/widget_description_3x1"
-    android:previewImage="@drawable/ic_launcher_foreground"
+    android:previewImage="@mipmap/ic_launcher"
     android:initialLayout="@layout/widget_accounting_3x1"
     android:resizeMode="horizontal"
     android:widgetCategory="home_screen">

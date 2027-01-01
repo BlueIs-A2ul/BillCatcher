@@ -616,7 +616,7 @@ class AIReasoningEngine @Inject constructor(
             null
         }
         // 提取备注
-        val note = messageParser.extractNote(message) ?: "AI记账"
+        val note = messageParser.extractNote(message) ?: "账单捕手"
         
         // 提取日期
         val date = messageParser.extractTransactionDate(message)

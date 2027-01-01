@@ -107,7 +107,7 @@ class FloatingWidgetService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("AI记账悬浮窗")
+            .setContentTitle("账单捕手悬浮窗")
             .setContentText("点击返回应用")
             .setSmallIcon(R.drawable.ic_add)
             .setContentIntent(pendingIntent)

@@ -688,7 +688,7 @@ class AIAssistantActionExecutor @Inject constructor(
       source = "AI",
       category = "remote_date_persist",
       message = "远端记账落库日期",
-      details = "timestamp=$dateTimestamp,formatted=${formatTimestamp(dateTimestamp)},account=${resolvedAccount.name},category=${resolvedCategory.name},transactionType=$transactionType,note=${note.ifBlank { "AI记账" }}"
+      details = "timestamp=$dateTimestamp,formatted=${formatTimestamp(dateTimestamp)},account=${resolvedAccount.name},category=${resolvedCategory.name},transactionType=$transactionType,note=${note.ifBlank { "账单捕手" }}"
     )
 
     val operation = AIOperation.AddTransaction(
@@ -697,7 +697,7 @@ class AIAssistantActionExecutor @Inject constructor(
       accountId = resolvedAccount.id,
       categoryId = resolvedCategory.id,
       date = dateTimestamp,
-      note = note.ifBlank { "AI记账" },
+      note = note.ifBlank { "账单捕手" },
       traceContext = traceContext
     )
 

@@ -103,7 +103,7 @@ fun HorseOverviewScreen(
  AddTransactionMenu(
  onDismiss = { showAddMenu = false },
  isVisible = showAddMenu,
- onAIAccounting = {
+ onAIAssistant = {
  viewModel.logOverviewEntrySelected(theme = "horse_2026", entry = "ai_accounting")
  onNavigateToAI()
  },

@@ -273,9 +273,9 @@ class BackupService : Service() {
 
     private fun showNotification(content: String) {
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("AI记账")
+            .setContentTitle("账单捕手")
             .setContentText(content)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(R.drawable.ic_notification)
             .setProgress(0, 0, true)
             .setOngoing(true)
             .build()
@@ -367,16 +367,16 @@ class BackupService : Service() {
     private fun updateNotification(content: String, isComplete: Boolean = false) {
         val notification = if (isComplete) {
             NotificationCompat.Builder(this, CHANNEL_ID)
-                .setContentTitle("AI记账")
+                .setContentTitle("账单捕手")
                 .setContentText(content)
-                .setSmallIcon(R.drawable.ic_launcher_foreground)
+                .setSmallIcon(R.drawable.ic_notification)
                 .setAutoCancel(true)
                 .build()
         } else {
             NotificationCompat.Builder(this, CHANNEL_ID)
-                .setContentTitle("AI记账")
+                .setContentTitle("账单捕手")
                 .setContentText(content)
-                .setSmallIcon(R.drawable.ic_launcher_foreground)
+                .setSmallIcon(R.drawable.ic_notification)
                 .setProgress(0, 0, true)
                 .setOngoing(true)
                 .build()

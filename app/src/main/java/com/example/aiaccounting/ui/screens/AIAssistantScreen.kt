@@ -52,7 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
-import com.example.aiaccounting.AIAccountingApplication
+import com.example.aiaccounting.BillCatcherApplication
 import coil.request.ImageRequest
 import coil.request.CachePolicy
 import com.example.aiaccounting.data.local.entity.AIConversation
@@ -76,8 +76,8 @@ fun AIAssistantScreen(
     var inputText by remember { mutableStateOf("") }
     var selectedImageUris by remember { mutableStateOf<List<Uri>>(emptyList()) }
     val context = LocalContext.current
-    val appLogLogger = remember(context) { (context.applicationContext as AIAccountingApplication).let { app ->
-        dagger.hilt.android.EntryPointAccessors.fromApplication(app, AIAccountingApplication.AppLogEntryPoint::class.java).appLogLogger()
+    val appLogLogger = remember(context) { (context.applicationContext as BillCatcherApplication).let { app ->
+        dagger.hilt.android.EntryPointAccessors.fromApplication(app, BillCatcherApplication.AppLogEntryPoint::class.java).appLogLogger()
     } }
     val scope = rememberCoroutineScope()
 

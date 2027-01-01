@@ -39,7 +39,7 @@ fun HomeScreen(
     AddTransactionMenu(
         isVisible = showAddMenu,
         onDismiss = { showAddMenu = false },
-        onAIAccounting = onNavigateToAI,
+        onAIAssistant = onNavigateToAI,
         onManualAccounting = onNavigateToAddTransaction
     )
 

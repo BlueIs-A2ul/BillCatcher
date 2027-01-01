@@ -323,7 +323,7 @@ internal class AIAssistantCommandHandler(
                     else "📱 本地模式（离线）"
                 } else "📱 本地模式"
 
-                "您好！我是您的AI记账助手。\n" +
+                "您好！我是您的账单捕手智能助手。\n" +
                 "当前模式: $mode\n\n" +
                 "我可以帮您：\n" +
                 "记账 - 直接说花了50元买咖啡\n" +

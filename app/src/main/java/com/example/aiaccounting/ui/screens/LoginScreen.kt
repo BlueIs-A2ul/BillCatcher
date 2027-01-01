@@ -1,5 +1,6 @@
 package com.example.aiaccounting.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -15,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -24,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.aiaccounting.R
 import com.example.aiaccounting.ui.viewmodel.PinViewModel
 
 @Composable
@@ -63,31 +66,18 @@ fun LoginScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.padding(bottom = 48.dp)
             ) {
-                // Logo图标
-                Box(
-                    modifier = Modifier
-                        .size(80.dp)
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(
-                            Brush.horizontalGradient(
-                                colors = listOf(Color(0xFF2196F3), Color(0xFF4CAF50))
-                            )
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Lock,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(40.dp)
-                    )
-                }
+                // 应用图标
+                Image(
+                    painter = painterResource(id = R.drawable.ic_app_logo),
+                    contentDescription = "账单捕手",
+                    modifier = Modifier.size(88.dp)
+                )
 
                 Spacer(modifier = Modifier.height(24.dp))
 
                 // 应用名称
                 Text(
-                    text = "AI记账",
+                    text = "账单捕手",
                     fontSize = 32.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF333333)
@@ -95,9 +85,9 @@ fun LoginScreen(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // 英文标语
+                // 英文名称
                 Text(
-                    text = "Where flow goes, life shows",
+                    text = "BillCatcher",
                     fontSize = 14.sp,
                     fontStyle = FontStyle.Italic,
                     color = Color(0xFF666666)
@@ -107,7 +97,7 @@ fun LoginScreen(
 
                 // 中文标语
                 Text(
-                    text = "流水知去处，岁月自成诗",
+                    text = "家庭收支票据识别与预算提醒智能体",
                     fontSize = 12.sp,
                     color = Color(0xFF888888)
                 )

@@ -171,7 +171,7 @@ class AppUpdateService @Inject constructor(
     }
 
     companion object {
-        private const val USER_AGENT = "AIAccounting-Android"
+        private const val USER_AGENT = "BillCatcher-Android"
         private const val LATEST_RELEASE_URL = "https://api.github.com/repos/gypg/ai-accounting-new/releases/latest"
     }
 }
