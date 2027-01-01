@@ -53,23 +53,21 @@ jobs:
         DATE=$(date +%Y%m%d)
         mkdir -p artifacts
 
-        # Find release APK
-        RELEASE_APK=""
-        if [ -f app/build/outputs/apk/release/app-release.apk ]; then
-          RELEASE_APK="app/build/outputs/apk/release/app-release.apk"
-          SUFFIX="signed"
-        elif [ -f app/build/outputs/apk/release/app-release-unsigned.apk ]; then
-          RELEASE_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
-          SUFFIX="unsigned"
-        fi
+        # Find release APK (Gradle outputs BillCatcher_v<version>_release.apk)
+        RELEASE_APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' | sort | head -n 1)
 
         if [ -z "$RELEASE_APK" ]; then
           echo "Error: Release APK not found"
           exit 1
         fi
 
+        case "$RELEASE_APK" in
+          *unsigned*) SUFFIX="unsigned" ;;
+          *) SUFFIX="signed" ;;
+        esac
+
         # Use ASCII-only filename: the runner locale mangles CJK characters
-        APK_NAME="AIAccounting_v${VERSION}_${SUFFIX}_${DATE}.apk"
+        APK_NAME="BillCatcher_v${VERSION}_${SUFFIX}_${DATE}.apk"
         cp "$RELEASE_APK" "artifacts/${APK_NAME}"
 
         # Calculate SHA256

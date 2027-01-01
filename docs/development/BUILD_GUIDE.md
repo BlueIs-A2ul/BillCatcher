@@ -22,8 +22,8 @@
 ./gradlew assembleDebug
 ```
 
-输出位置：
-- `app/build/outputs/apk/debug/app-debug.apk`
+输出位置（文件名包含版本号）：
+- `app/build/outputs/apk/debug/BillCatcher_v<versionName>_debug.apk`
 
 ### 本地质量检查
 ```bash
@@ -36,9 +36,10 @@
 ./gradlew assembleRelease
 ```
 
-输出位置：
-- `app/build/outputs/apk/release/app-release.apk`
-- 若签名环境不同，也可能出现 `app/build/outputs/apk/release/app-release-unsigned.apk`
+输出位置（文件名包含版本号）：
+- `app/build/outputs/apk/release/BillCatcher_v<versionName>_release.apk`
+
+> **构建产物命名规则**：所有构建产出的 APK 文件名必须包含版本号，格式为 `BillCatcher_v{versionName}_{buildType}.apk`（如 `BillCatcher_v1.8.8_release.apk`）。该规则由 `app/build.gradle.kts` 的 `androidComponents` 配置自动生效，新增构建脚本也必须遵守。
 
 ## 3. Release 签名配置
 
@@ -79,10 +80,9 @@ export KEY_PASSWORD="your_key_password"
 <!-- AUTO-GENERATED: CI_PIPELINE_END -->
 
 构建产物会被重命名并上传：
-- `AI记账_v<version>_debug_<date>.apk`
-- `AI记账_v<version>_release_<date>.apk`
+- `BillCatcher_v<version>_signed_<date>.apk`（或 `_unsigned_`）
 
-当前 workflow 会优先探测 `app-release.apk`，并兼容 `app-release-unsigned.apk`，避免因为 release 输出文件名差异而导致 artifact 上传 warning。
+当前 workflow 会在 `app/build/outputs/apk/release/` 下自动查找 `*.apk`，不再依赖固定文件名。
 
 ## 5. 发布步骤
 

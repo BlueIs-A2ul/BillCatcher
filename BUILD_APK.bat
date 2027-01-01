@@ -76,16 +76,22 @@ echo 构建成功！
 echo ==========================================
 echo.
 
-if exist "app\build\outputs\apk\debug\app-debug.apk" (
+REM 构建产物文件名带版本号：BillCatcher_v{versionName}_debug.apk
+set "VERSION="
+for /f "usebackq delims=" %%V in (`powershell -NoProfile -Command "(Select-String -Path 'app\build.gradle.kts' -Pattern 'versionName\s*=\s*\"([^\"]+)\"').Matches.Groups[1].Value"`) do set "VERSION=%%V"
+if "%VERSION%"=="" set "VERSION=unknown"
+
+set "APK_PATH=app\build\outputs\apk\debug\BillCatcher_v%VERSION%_debug.apk"
+if exist "%APK_PATH%" (
     echo APK文件位置:
-    echo   %CD%\app\build\outputs\apk\debug\app-debug.apk
+    echo   %CD%\%APK_PATH%
     echo.
     echo 文件大小:
-    for %%I in ("app\build\outputs\apk\debug\app-debug.apk") do echo   %%~zI bytes
+    for %%I in ("%APK_PATH%") do echo   %%~zI bytes
     echo.
     echo 您可以将此APK安装到Android设备
 ) else (
-    echo [警告] 未找到生成的APK文件
+    echo [警告] 未找到生成的APK文件: %APK_PATH%
 )
 
 echo.

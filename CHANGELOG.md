@@ -21,6 +21,11 @@
   - 调整卡片内边距、图标、箭头尺寸与标题字号
   - 标题强制单行显示，超长省略；副标题最多两行
 
+### 构建规范
+- APK 构建产物文件名统一包含版本号：`BillCatcher_v{versionName}_{buildType}.apk`
+  - Gradle、本地构建脚本、自动化脚本与 CI 归档文件名同步更新
+  - 当前已生成的 Release APK 已重命名为 `BillCatcher_v1.8.8_release.apk`
+
 ---
 
 ## [Unreleased]

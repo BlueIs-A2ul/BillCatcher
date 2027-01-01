@@ -150,18 +150,20 @@ function Build-APK {
 function Find-GeneratedAPK {
     Write-Log "查找生成的APK文件..." "Info"
     
+    # 构建产物文件名包含版本号：BillCatcher_v{version}_{buildType}.apk
     $apkPath = if ($BuildType -eq "release") {
-        "$PSScriptRoot\..\app\build\outputs\apk\release\app-release.apk"
+        "$PSScriptRoot\..\app\build\outputs\apk\release\BillCatcher_v${script:VersionName}_release.apk"
     } else {
-        "$PSScriptRoot\..\app\build\outputs\apk\debug\app-debug.apk"
+        "$PSScriptRoot\..\app\build\outputs\apk\debug\BillCatcher_v${script:VersionName}_debug.apk"
     }
     
     if (Test-Path $apkPath) {
         Write-Log "✓ 找到APK: $apkPath" "Success"
         return $apkPath
     } else {
-        # 尝试查找任何APK文件
-        $apkFiles = Get-ChildItem "$PSScriptRoot\..\app\build\outputs\apk" -Recurse -Filter "*.apk" | Select-Object -First 1
+        # 兼容旧命名：尝试查找任何APK文件
+        $apkFiles = Get-ChildItem "$PSScriptRoot\..\app\build\outputs\apk" -Recurse -Filter "*.apk" |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
         
         if ($apkFiles) {
             Write-Log "✓ 找到APK: $($apkFiles.FullName)" "Success"
@@ -180,8 +182,8 @@ function Get-NewFileName {
     $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
     $buildTypeStr = if ($BuildType -eq "release") { "release" } else { "debug" }
     
-    # 重命名规则: AI记账_v{版本号}_{构建类型}_{时间戳}.apk
-    $newFileName = "AI记账_v${script:VersionName}_${buildTypeStr}_${timestamp}.apk"
+    # 重命名规则: BillCatcher_v{版本号}_{构建类型}_{时间戳}.apk
+    $newFileName = "BillCatcher_v${script:VersionName}_${buildTypeStr}_${timestamp}.apk"
     
     Write-Log "新文件名: $newFileName" "Info"
     return $newFileName

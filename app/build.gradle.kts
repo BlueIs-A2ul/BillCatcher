@@ -98,6 +98,18 @@ android {
     }
 }
 
+// 构建产物文件名统一包含版本号，便于辨识版本
+androidComponents {
+    onVariants { variant ->
+        variant.outputs.forEach { output ->
+            if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
+                val versionName = output.versionName.orNull ?: "unknown"
+                output.outputFileName.set("BillCatcher_v${versionName}_${variant.buildType}.apk")
+            }
+        }
+    }
+}
+
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.2")
