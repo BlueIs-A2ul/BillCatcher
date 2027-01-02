@@ -3,8 +3,6 @@ package com.example.aiaccounting.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,6 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -178,10 +177,16 @@ private fun Grid(
     primaryColor: Color,
     onSurfaceColor: Color
 ) {
-    LazyColumn(modifier = Modifier.fillMaxWidth()) {
-        items(gridItems.size) { rowIndex ->
-            val rowItems = gridItems[rowIndex]
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    // 外层已使用 verticalScroll，这里必须是普通 Column，不能再嵌套 LazyColumn
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        gridItems.forEach { rowItems ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 rowItems.forEach { (label, icon, onClick) ->
                     SettingButton(
                         label = label,
@@ -191,10 +196,11 @@ private fun Grid(
                         onSurfaceColor = onSurfaceColor,
                         modifier = Modifier.weight(1f)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                }
+                repeat(3 - rowItems.size) {
+                    Spacer(modifier = Modifier.weight(1f))
                 }
             }
-            Spacer(modifier = Modifier.height(8.dp))
         }
     }
 }
@@ -223,7 +229,7 @@ private fun SettingButton(
         ) {
             Icon(imageVector = icon, contentDescription = label, tint = primaryColor, modifier = Modifier.size(24.dp))
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = label, fontSize = 11.sp, color = onSurfaceColor, maxLines = 1)
+            Text(text = label, fontSize = 11.sp, color = onSurfaceColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -294,7 +300,10 @@ private fun ThemeSelectionDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         Card(
-            modifier = Modifier.padding(16.dp).width(320.dp),
+            modifier = Modifier
+                .padding(16.dp)
+                .widthIn(max = 320.dp)
+                .fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = safeSurface)
         ) {

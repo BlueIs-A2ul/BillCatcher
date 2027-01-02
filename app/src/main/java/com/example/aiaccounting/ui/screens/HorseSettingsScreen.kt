@@ -17,6 +17,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -64,7 +65,7 @@ fun HorseSettingsScreen(
                 title = {
                     Text(
                         text = "设置",
-                        fontSize = (22 * fontScale).sp,
+                        fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
                         color = HorseTheme2026Colors.TextPrimary
                     )
@@ -227,8 +228,9 @@ fun SettingsGridButton(
             Text(
                 text = title,
                 color = HorseTheme2026Colors.TextPrimary,
-                fontSize = (12 * fontScale).sp,
-                maxLines = 1
+                fontSize = 12.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }

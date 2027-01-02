@@ -87,7 +87,7 @@ fun TransactionListScreen(
                     ) {
                         Text(
                             text = "明细",
-                            fontSize = (20 * fontScale).sp,
+                            fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -222,7 +222,7 @@ fun MonthSelectorCard(
                     }
                     Text(
                         text = "${year}年${month}月",
-                        fontSize = (18 * fontScale).sp,
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -312,7 +312,7 @@ fun MonthSelectorCard(
                 }
                 Text(
                     text = "${year}年${month}月",
-                    fontSize = (18 * fontScale).sp,
+                    fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )

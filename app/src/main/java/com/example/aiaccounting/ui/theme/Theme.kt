@@ -15,7 +15,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.Density
 import androidx.core.view.WindowCompat
 
 import com.example.aiaccounting.ui.theme.FreshSciColorScheme
@@ -229,6 +231,13 @@ fun BillCatcherTheme(
 	// Dreamy themes use glass cards with transparent backgrounds
 	val isDreamyTheme = themeSetting == "fresh_sci"
 
+	// 全局字体缩放：应用内「全局字体」覆盖所有 sp 文字（含 Material 组件）
+	val systemDensity = LocalDensity.current
+	val scaledDensity = Density(
+		density = systemDensity.density,
+		fontScale = systemDensity.fontScale * uiScalePreferences.fontScale
+	)
+
 	MaterialTheme(
 		colorScheme = colorScheme,
 		typography = Typography
@@ -236,7 +245,8 @@ fun BillCatcherTheme(
 		CompositionLocalProvider(
 			LocalAppThemeId provides themeSetting,
 			LocalIsDreamyTheme provides isDreamyTheme,
-			LocalUiScale provides uiScalePreferences
+			LocalUiScale provides uiScalePreferences,
+			LocalDensity provides scaledDensity
 		) {
 			content()
 		}

@@ -78,7 +78,7 @@ fun SettingsScreen(
                 title = { 
                     Text(
                         text = "设置",
-                        fontSize = (24 * fontScale).sp,
+                        fontSize = 24.sp,
                         fontWeight = FontWeight.Bold
                     )
                 },
@@ -366,6 +366,8 @@ fun SettingsScreen(
                 fontScale = fontScale
             )
 
+            Spacer(modifier = Modifier.height((8 * cardScale).dp))
+
             // Material You动态主题开关（仅Android 12+）
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
                 var dynamicThemeEnabled by remember { mutableStateOf(currentTheme == "dynamic") }
@@ -383,6 +385,8 @@ fun SettingsScreen(
                     cardScale = cardScale,
                     fontScale = fontScale
                 )
+
+                Spacer(modifier = Modifier.height((8 * cardScale).dp))
             }
 
             // 显示大小设置
@@ -415,77 +419,91 @@ fun SettingsScreen(
             // 其他区域
             SettingsSectionTitle("其他", fontScale = fontScale)
             
-            Row(
+            Column(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy((12 * cardScale).dp)
+                verticalArrangement = Arrangement.spacedBy((8 * cardScale).dp)
             ) {
-                // 关于按钮
-                OutlinedButton(
-                    onClick = { showAboutDialog = true },
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(8.dp)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy((12 * cardScale).dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Info,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("关于")
-                }
-                
-                // 公告按钮
-                OutlinedButton(
-                    onClick = { showNoticeDialog = true },
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(8.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Notifications,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("公告")
-                    // 红点提示
-                    Box(
-                        modifier = Modifier
-                            .size(8.dp)
-                            .background(Color.Red, RoundedCornerShape(4.dp))
-                    )
-                }
-                
-                // 检查更新按钮
-                OutlinedButton(
-                    onClick = { viewModel.checkForUpdates() },
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(8.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.SystemUpdate,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(if (uiState.isCheckingUpdate) "检查中" else "更新")
+                    // 关于按钮
+                    OutlinedButton(
+                        onClick = { showAboutDialog = true },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(8.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Info,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("关于", maxLines = 1)
+                    }
+
+                    // 公告按钮
+                    OutlinedButton(
+                        onClick = { showNoticeDialog = true },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(8.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Notifications,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("公告", maxLines = 1)
+                        // 红点提示
+                        Box(
+                            modifier = Modifier
+                                .size(8.dp)
+                                .background(Color.Red, RoundedCornerShape(4.dp))
+                        )
+                    }
                 }
 
-                // 退出登录按钮
-                OutlinedButton(
-                    onClick = { showLogoutConfirmDialog = true },
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(8.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = Color(0xFFF44336)
-                    )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy((12 * cardScale).dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Logout,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("退出登录")
+                    // 检查更新按钮
+                    OutlinedButton(
+                        onClick = { viewModel.checkForUpdates() },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(8.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.SystemUpdate,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(if (uiState.isCheckingUpdate) "检查中" else "更新", maxLines = 1)
+                    }
+
+                    // 退出登录按钮
+                    OutlinedButton(
+                        onClick = { showLogoutConfirmDialog = true },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(8.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = Color(0xFFF44336)
+                        )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Logout,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("退出登录", maxLines = 1)
+                    }
                 }
             }
 
@@ -498,7 +516,7 @@ fun SettingsScreen(
         val intervalOptions = listOf(1, 6, 24, 168)
         AlertDialog(
             onDismissRequest = { showLogAutoClearDialog = false },
-            title = { Text("日志自动清理", fontSize = (18 * fontScale).sp) },
+            title = { Text("日志自动清理", fontSize = 18.sp) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy((12 * cardScale).dp)) {
                     Row(
@@ -508,7 +526,7 @@ fun SettingsScreen(
                     ) {
                         Text(
                             text = "启用自动清理",
-                            fontSize = (15 * fontScale).sp,
+                            fontSize = 15.sp,
                             fontWeight = FontWeight.Medium
                         )
                         Switch(
@@ -531,7 +549,7 @@ fun SettingsScreen(
                             Spacer(modifier = Modifier.width((8 * cardScale).dp))
                             Text(
                                 text = if (hours < 24) "每 ${hours} 小时" else if (hours == 24) "每天" else "每 7 天",
-                                fontSize = (14 * fontScale).sp
+                                fontSize = 14.sp
                             )
                         }
                     }
@@ -539,7 +557,7 @@ fun SettingsScreen(
             },
             confirmButton = {
                 TextButton(onClick = { showLogAutoClearDialog = false }) {
-                    Text("确定", fontSize = (14 * fontScale).sp)
+                    Text("确定", fontSize = 14.sp)
                 }
             }
         )
@@ -756,7 +774,7 @@ fun SettingsScreen(
 fun SettingsSectionTitle(title: String, fontScale: Float = 1f) {
     Text(
         text = title,
-        fontSize = (14 * fontScale).sp,
+        fontSize = 14.sp,
         color = Color(0xFF888888),
         modifier = Modifier.padding(bottom = 12.dp)
     )
@@ -808,7 +826,7 @@ fun SettingsGridItem(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    fontSize = (14 * fontScale).sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
@@ -817,7 +835,7 @@ fun SettingsGridItem(
                 )
                 Text(
                     text = subtitle,
-                    fontSize = (12 * fontScale).sp,
+                    fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -881,13 +899,13 @@ fun SettingsListItem(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    fontSize = (16 * fontScale).sp,
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = subtitle,
-                    fontSize = (12 * fontScale).sp,
+                    fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }

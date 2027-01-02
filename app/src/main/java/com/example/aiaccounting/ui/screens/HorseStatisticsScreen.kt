@@ -63,7 +63,7 @@ fun HorseStatisticsScreen(
                 title = {
                     Text(
                         text = "统计",
-                        fontSize = (22 * fontScale).sp,
+                        fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
                         color = HorseTheme2026Colors.TextPrimary
                     )
@@ -136,7 +136,7 @@ fun HorseStatisticsScreen(
                                 text = {
                                     Text(
                                         text = title,
-                                        fontSize = (13 * fontScale).sp,
+                                        fontSize = 13.sp,
                                         fontWeight = if (contentTabIndex == index) FontWeight.Bold else FontWeight.Normal,
                                         color = if (contentTabIndex == index)
                                             HorseTheme2026Colors.Gold
@@ -214,7 +214,7 @@ fun HorseIncomeExpenseModeToggle(
             label = {
                 Text(
                     text = "收入模式",
-                    fontSize = (12 * fontScale).sp,
+                    fontSize = 12.sp,
                     color = if (selectedMode == "income") Color.Black else HorseTheme2026Colors.TextSecondary
                 )
             },
@@ -231,7 +231,7 @@ fun HorseIncomeExpenseModeToggle(
             label = {
                 Text(
                     text = "支出模式",
-                    fontSize = (12 * fontScale).sp,
+                    fontSize = 12.sp,
                     color = if (selectedMode == "expense") Color.Black else HorseTheme2026Colors.TextSecondary
                 )
             },
@@ -301,12 +301,12 @@ fun TimeFilterBar(
                     Text(
                         text = "统计时间",
                         color = HorseTheme2026Colors.TextSecondary,
-                        fontSize = (12 * fontScale).sp
+                        fontSize = 12.sp
                     )
                     Text(
                         text = dateRangeText,
                         color = HorseTheme2026Colors.TextPrimary,
-                        fontSize = (16 * fontScale).sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -359,7 +359,7 @@ fun TimeFilterBar(
                     label = {
                         Text(
                             text = label,
-                            fontSize = (11 * fontScale).sp,
+                            fontSize = 11.sp,
                             color = if (isSelected) Color.Black else HorseTheme2026Colors.TextSecondary
                         )
                     },
@@ -396,7 +396,7 @@ fun TimeFilterBar(
                     label = {
                         Text(
                             text = label,
-                            fontSize = (11 * fontScale).sp,
+                            fontSize = 11.sp,
                             color = if (isSelected) Color.Black else HorseTheme2026Colors.TextSecondary
                         )
                     },
@@ -438,13 +438,13 @@ fun IncomeExpenseCard(
                 Text(
                     text = "总收入",
                     color = HorseTheme2026Colors.TextSecondary,
-                    fontSize = (14 * fontScale).sp
+                    fontSize = 14.sp
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = "¥${String.format("%.2f", totalIncome)}",
                     color = HorseTheme2026Colors.Income,
-                    fontSize = (28 * fontScale).sp,
+                    fontSize = 28.sp,
                     fontWeight = FontWeight.Bold
                 )
                 // 收入图标
@@ -461,13 +461,13 @@ fun IncomeExpenseCard(
                 Text(
                     text = "总支出",
                     color = HorseTheme2026Colors.TextSecondary,
-                    fontSize = (14 * fontScale).sp
+                    fontSize = 14.sp
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = "¥${String.format("%.2f", totalExpense)}",
                     color = HorseTheme2026Colors.Expense,
-                    fontSize = (28 * fontScale).sp,
+                    fontSize = 28.sp,
                     fontWeight = FontWeight.Bold
                 )
                 // 支出图标
@@ -542,7 +542,7 @@ fun ExpenseTrendContent(
                     Text(
                         text = title,
                         color = HorseTheme2026Colors.TextPrimary,
-                        fontSize = (16 * fontScale).sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Row {
@@ -574,7 +574,7 @@ fun ExpenseTrendContent(
                         FilterChip(
                             selected = trendType == index,
                             onClick = { trendType = index },
-                            label = { Text(label, fontSize = (12 * fontScale).sp) },
+                            label = { Text(label, fontSize = 12.sp) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = HorseTheme2026Colors.Gold,
                                 selectedLabelColor = Color.Black,

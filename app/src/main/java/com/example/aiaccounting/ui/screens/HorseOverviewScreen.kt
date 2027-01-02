@@ -131,7 +131,7 @@ fun HorseOverviewScreen(
  }
  Text(
  text = "${selectedYear}年度",
- fontSize = (20 * fontScale).sp,
+ fontSize = 20.sp,
  fontWeight = FontWeight.Bold,
  color = HorseTheme2026Colors.TextPrimary
  )
@@ -299,7 +299,7 @@ fun YearlySummaryCard(
  ) {
  Text(
  text = if (butlerName.isBlank()) "AI管家" else "AI管家 · $butlerName",
- fontSize = (14 * fontScale).sp,
+ fontSize = 14.sp,
  fontWeight = FontWeight.SemiBold,
  color = HorseTheme2026Colors.TextSecondary,
  modifier = Modifier.padding(bottom = 12.dp)
@@ -374,13 +374,13 @@ fun SummaryItem(
  Text(
  text = label,
  color = HorseTheme2026Colors.TextSecondary,
- fontSize = (12 * fontScale).sp
+ fontSize = 12.sp
  )
  Spacer(modifier = Modifier.height(4.dp))
  Text(
  text = amount,
  color = color,
- fontSize = (18 * fontScale).sp,
+ fontSize = 18.sp,
  fontWeight = FontWeight.Bold
  )
  }
@@ -423,13 +423,13 @@ fun QuickActionCards(
  Text(
  text = weekDays[today.get(Calendar.DAY_OF_WEEK) - 1],
  color = HorseTheme2026Colors.Gold,
- fontSize = (14 * fontScale).sp,
+ fontSize = 14.sp,
  fontWeight = FontWeight.SemiBold
  )
  Text(
  text = dateLabel,
  color = HorseTheme2026Colors.TextSecondary,
- fontSize = (11 * fontScale).sp
+ fontSize = 11.sp
  )
  },
  onClick = { onNavigateToCalendar(selectedYear, currentMonth) },
@@ -444,9 +444,9 @@ fun QuickActionCards(
  icon = Icons.Default.AccountBalanceWallet,
  content = {
  Column(modifier = Modifier.fillMaxWidth()) {
- Text("收 $incomeText", color = HorseTheme2026Colors.Income, fontSize = (13 * fontScale).sp, fontWeight = FontWeight.Bold)
+ Text("收 $incomeText", color = HorseTheme2026Colors.Income, fontSize = 13.sp, fontWeight = FontWeight.Bold)
  Spacer(modifier = Modifier.height(4.dp))
- Text("支 $expenseText", color = HorseTheme2026Colors.Expense, fontSize = (13 * fontScale).sp, fontWeight = FontWeight.Bold)
+ Text("支 $expenseText", color = HorseTheme2026Colors.Expense, fontSize = 13.sp, fontWeight = FontWeight.Bold)
  }
  },
  onClick = onNavigateToTransactions,
@@ -469,7 +469,7 @@ fun QuickActionCards(
  Text(
  text = "暂无账户",
  color = HorseTheme2026Colors.TextSecondary,
- fontSize = (12 * fontScale).sp,
+ fontSize = 12.sp,
  fontWeight = FontWeight.Medium
  )
  } else {
@@ -478,7 +478,7 @@ fun QuickActionCards(
  Text(
  text = "${account.name} ${NumberUtils.formatMoney(account.balance)}",
  color = HorseTheme2026Colors.TextSecondary,
- fontSize = (11 * fontScale).sp,
+ fontSize = 11.sp,
  maxLines = 1
  )
  }
@@ -499,7 +499,7 @@ fun QuickActionCards(
  Text(
  text = trendText,
  color = HorseTheme2026Colors.Gold,
- fontSize = (14 * fontScale).sp,
+ fontSize = 14.sp,
  fontWeight = FontWeight.Bold
  )
  },
@@ -552,7 +552,7 @@ fun ActionCard(
  Text(
  text = title,
  color = HorseTheme2026Colors.TextSecondary,
- fontSize = (11 * fontScale).sp,
+ fontSize = 11.sp,
  maxLines = 1
  )
  }
@@ -560,7 +560,7 @@ fun ActionCard(
  Text(
  text = it,
  color = HorseTheme2026Colors.TextPrimary,
- fontSize = (13 * fontScale).sp,
+ fontSize = 13.sp,
  fontWeight = FontWeight.Medium,
  maxLines = 1
  )
@@ -598,7 +598,7 @@ fun ActionCard(
  Text(
  text = "年度收支趋势",
  color = HorseTheme2026Colors.TextPrimary,
- fontSize = (15 * fontScale).sp,
+ fontSize = 15.sp,
  fontWeight = FontWeight.Bold
  )
  Icon(
@@ -619,13 +619,13 @@ fun ActionCard(
  Row(verticalAlignment = Alignment.CenterVertically) {
  Box(modifier = Modifier.size((10 * cardScale).dp).background(Color(0xFF00E676), CircleShape))
  Spacer(modifier = Modifier.width(4.dp))
- Text("收入", color = HorseTheme2026Colors.TextSecondary, fontSize = (10 * fontScale).sp)
+ Text("收入", color = HorseTheme2026Colors.TextSecondary, fontSize = 10.sp)
  }
  Spacer(modifier = Modifier.width(16.dp))
  Row(verticalAlignment = Alignment.CenterVertically) {
  Box(modifier = Modifier.size((10 * cardScale).dp).background(Color(0xFF00B0FF), CircleShape))
  Spacer(modifier = Modifier.width(4.dp))
- Text("支出", color = HorseTheme2026Colors.TextSecondary, fontSize = (10 * fontScale).sp)
+ Text("支出", color = HorseTheme2026Colors.TextSecondary, fontSize = 10.sp)
  }
  }
 
@@ -697,7 +697,7 @@ fun ActionCard(
  Text(
  text = data.month,
  color = HorseTheme2026Colors.TextSecondary,
- fontSize = (10 * fontScale).sp,
+ fontSize = 10.sp,
  modifier = Modifier.width((36 * fontScale).dp),
  textAlign = TextAlign.Center
  )
@@ -724,21 +724,21 @@ fun ActionCard(
  Text(
  text = data.month,
  color = HorseTheme2026Colors.TextPrimary,
- fontSize = (14 * fontScale).sp,
+ fontSize = 14.sp,
  fontWeight = FontWeight.Bold
  )
  Row {
  Text(
  text = "收: ¥${data.income.toInt()}",
  color = Color(0xFF00E676),
- fontSize = (13 * fontScale).sp,
+ fontSize = 13.sp,
  fontWeight = FontWeight.Bold
  )
  Spacer(modifier = Modifier.width(12.dp))
  Text(
  text = "支: ¥${data.expense.toInt()}",
  color = Color(0xFF00B0FF),
- fontSize = (13 * fontScale).sp,
+ fontSize = 13.sp,
  fontWeight = FontWeight.Bold
  )
  }
@@ -756,7 +756,7 @@ fun ActionCard(
  Text(
  text = "暂无数据",
  color = HorseTheme2026Colors.TextSecondary,
- fontSize = (14 * fontScale).sp
+ fontSize = 14.sp
  )
  }
  }
@@ -793,7 +793,7 @@ fun CategorySummaryCard(
  Text(
  text = "支出分类占比",
  color = HorseTheme2026Colors.TextPrimary,
- fontSize = (15 * fontScale).sp,
+ fontSize = 15.sp,
  fontWeight = FontWeight.Bold
  )
  Icon(
@@ -814,7 +814,7 @@ fun CategorySummaryCard(
  Text(
  text = stat.name,
  color = HorseTheme2026Colors.TextSecondary,
- fontSize = (12 * fontScale).sp,
+ fontSize = 12.sp,
  modifier = Modifier.width((50 * fontScale).dp)
  )
  Spacer(modifier = Modifier.width(8.dp))
@@ -831,7 +831,7 @@ fun CategorySummaryCard(
  Text(
  text = "${(stat.percentage * 100).toInt()}%",
  color = HorseTheme2026Colors.TextPrimary,
- fontSize = (12 * fontScale).sp,
+ fontSize = 12.sp,
  fontWeight = FontWeight.Bold
  )
  }
@@ -843,7 +843,7 @@ fun CategorySummaryCard(
  Text(
  text = "暂无支出数据",
  color = HorseTheme2026Colors.TextSecondary,
- fontSize = (14 * fontScale).sp
+ fontSize = 14.sp
  )
  }
  }
@@ -930,13 +930,13 @@ fun RecentTransactionsCard(
  Text(
  text = "最近交易",
  color = HorseTheme2026Colors.TextPrimary,
- fontSize = (15 * fontScale).sp,
+ fontSize = 15.sp,
  fontWeight = FontWeight.Bold
  )
  Text(
  text = "查看更多",
  color = HorseTheme2026Colors.Gold,
- fontSize = (12 * fontScale).sp,
+ fontSize = 12.sp,
  modifier = Modifier.clickable { }
  )
  }
@@ -978,20 +978,20 @@ fun RecentTransactionsCard(
  Text(
  text = transaction.note.takeIf { it.isNotBlank() } ?: "未备注",
  color = HorseTheme2026Colors.TextPrimary,
- fontSize = (13 * fontScale).sp,
+ fontSize = 13.sp,
  fontWeight = FontWeight.Medium
  )
  Text(
  text = dateFormat.format(Date(transaction.date)),
  color = HorseTheme2026Colors.TextSecondary,
- fontSize = (11 * fontScale).sp
+ fontSize = 11.sp
  )
  }
  }
  Text(
  text = "$amountPrefix¥${String.format("%.2f", transaction.amount)}",
  color = amountColor,
- fontSize = (14 * fontScale).sp,
+ fontSize = 14.sp,
  fontWeight = FontWeight.Bold
  )
  }
@@ -1003,7 +1003,7 @@ fun RecentTransactionsCard(
  Text(
  text = "暂无交易记录",
  color = HorseTheme2026Colors.TextSecondary,
- fontSize = (14 * fontScale).sp
+ fontSize = 14.sp
  )
  }
  }

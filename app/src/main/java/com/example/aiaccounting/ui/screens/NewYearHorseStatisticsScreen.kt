@@ -3,8 +3,6 @@ package com.example.aiaccounting.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -180,8 +178,9 @@ fun NewYearHorseStatisticsScreen(
                         Text(text = "分类支出详情", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = safeOnSurface)
                         Spacer(modifier = Modifier.height(16.dp))
 
-                        LazyColumn {
-                            items(statistics.categoryStats) { stat ->
+                        // 外层已使用 verticalScroll，这里用普通 Column 避免嵌套滚动崩溃
+                        Column {
+                            statistics.categoryStats.forEach { stat ->
                                 NewYearHorseCategoryItem(
                                     stat = stat,
                                     onSurfaceColor = safeOnSurface,
@@ -277,7 +276,10 @@ private fun NewYearHorseDatePickerDialog(
 ) {
     Dialog(onDismissRequest = onDismiss) {
         Card(
-            modifier = Modifier.padding(16.dp).width(300.dp),
+            modifier = Modifier
+                .padding(16.dp)
+                .widthIn(max = 300.dp)
+                .fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = surfaceColor)
         ) {

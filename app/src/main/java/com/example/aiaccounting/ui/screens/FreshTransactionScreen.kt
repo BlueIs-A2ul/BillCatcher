@@ -23,6 +23,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -563,8 +564,9 @@ private fun FreshBarChart(categoryStats: List<FreshCategoryStat>) {
                     text = stat.name,
                     color = Color(0xFF0D1B2E),
                     fontSize = 12.sp,
-                    modifier = Modifier.width(60.dp),
-                    maxLines = 1
+                    modifier = Modifier.weight(0.35f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Box(
                     modifier = Modifier

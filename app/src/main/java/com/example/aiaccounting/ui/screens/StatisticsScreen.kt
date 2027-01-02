@@ -57,7 +57,7 @@ fun StatisticsScreen(
                 title = {
                     Text(
                         text = "统计",
-                        fontSize = (20 * fontScale).sp,
+                        fontSize = 20.sp,
                         fontWeight = FontWeight.Bold
                     )
                 },

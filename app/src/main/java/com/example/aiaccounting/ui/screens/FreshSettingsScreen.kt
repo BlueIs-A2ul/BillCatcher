@@ -68,7 +68,7 @@ fun FreshSettingsScreen(
                 title = {
                     Text(
                         text = "设置",
-                        fontSize = (24 * fontScale).sp,
+                        fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF0D1B2E)
                     )
@@ -90,9 +90,14 @@ fun FreshSettingsScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(padding)
-                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = (16 * cardScale).dp)
             ) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                ) {
                 Spacer(modifier = Modifier.height(16.dp))
 
                 // 账号管理区域
@@ -271,9 +276,10 @@ fun FreshSettingsScreen(
                     fontScale = fontScale
                 )
 
-                Spacer(modifier = Modifier.weight(1f))
+                Spacer(modifier = Modifier.height(16.dp))
+                }
 
-                // 退出登录
+                // 退出登录（固定在底部，不随列表滚动）
                 TextButton(
                     onClick = { showLogoutConfirmDialog = true },
                     modifier = Modifier
@@ -283,7 +289,7 @@ fun FreshSettingsScreen(
                     Text(
                         text = "退出登录",
                         color = Color(0xFFFF5252),
-                        fontSize = (16 * fontScale).sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.Medium
                     )
                 }
@@ -347,7 +353,7 @@ fun SettingsSectionTitle(
 ) {
     Text(
         text = title,
-        fontSize = (14 * fontScale).sp,
+        fontSize = 14.sp,
         fontWeight = FontWeight.Medium,
         color = primaryColor,
         modifier = Modifier.padding(vertical = (8 * cardScale).dp)
@@ -367,6 +373,7 @@ fun SettingsRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(bottom = (8 * cardScale).dp)
             .clip(RoundedCornerShape((12 * cardScale).dp))
             .background(Color(0xFFFFFFFF).copy(alpha = 0.88f))
             .clickable(onClick = onClick)
@@ -383,13 +390,13 @@ fun SettingsRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                fontSize = (15 * fontScale).sp,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
                 color = Color(0xFF0D1B2E)
             )
             Text(
                 text = subtitle,
-                fontSize = (12 * fontScale).sp,
+                fontSize = 12.sp,
                 color = Color(0xFF656D78)
             )
         }

@@ -132,7 +132,7 @@ fun FreshOverviewScreen(
                         }
                         Text(
                             text = "${selectedYear}年度",
-                            fontSize = (20 * fontScale).sp,
+                            fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
                             color = FreshSciThemeColors.onPrimary
                         )
@@ -296,7 +296,7 @@ fun YearlySummaryCard(
         ) {
             Text(
                 text = if (butlerName.isBlank()) "AI管家" else "AI管家 · $butlerName",
-                fontSize = (14 * fontScale).sp,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = primaryColor.copy(alpha = 0.7f),
                 modifier = Modifier.padding(bottom = 12.dp)
@@ -371,13 +371,13 @@ fun SummaryItem(
         Text(
             text = label,
             color = primaryColor.copy(alpha = 0.7f),
-            fontSize = (12 * fontScale).sp
+            fontSize = 12.sp
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = amount,
             color = color,
-            fontSize = (18 * fontScale).sp,
+            fontSize = 18.sp,
             fontWeight = FontWeight.Bold
         )
     }
@@ -421,13 +421,13 @@ fun QuickActionCards(
                     Text(
                         text = weekDays[today.get(Calendar.DAY_OF_WEEK) - 1],
                         color = primaryColor,
-                        fontSize = (14 * fontScale).sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
                         text = dateLabel,
                         color = primaryColor.copy(alpha = 0.75f),
-                        fontSize = (11 * fontScale).sp
+                        fontSize = 11.sp
                     )
                 },
                 onClick = { onNavigateToCalendar(selectedYear, currentMonth) },
@@ -443,9 +443,9 @@ fun QuickActionCards(
                 icon = Icons.Default.AccountBalanceWallet,
                 content = {
                     Column(modifier = Modifier.fillMaxWidth()) {
-                        Text("收 $incomeText", color = Color(0xFF4CAF50), fontSize = (13 * fontScale).sp, fontWeight = FontWeight.Bold)
+                        Text("收 $incomeText", color = Color(0xFF4CAF50), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(4.dp))
-                        Text("支 $expenseText", color = Color(0xFFFF6B35), fontSize = (13 * fontScale).sp, fontWeight = FontWeight.Bold)
+                        Text("支 $expenseText", color = Color(0xFFFF6B35), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     }
                 },
                 onClick = onNavigateToTransactions,
@@ -469,7 +469,7 @@ fun QuickActionCards(
                         Text(
                             text = "暂无账户",
                             color = primaryColor.copy(alpha = 0.75f),
-                            fontSize = (12 * fontScale).sp,
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.Medium
                         )
                     } else {
@@ -478,7 +478,7 @@ fun QuickActionCards(
                                 Text(
                                     text = "${account.name} ${NumberUtils.formatMoney(account.balance)}",
                                     color = primaryColor.copy(alpha = 0.75f),
-                                    fontSize = (11 * fontScale).sp,
+                                    fontSize = 11.sp,
                                     maxLines = 1
                                 )
                             }
@@ -500,7 +500,7 @@ fun QuickActionCards(
                     Text(
                         text = trendText,
                         color = primaryColor,
-                        fontSize = (14 * fontScale).sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Bold
                     )
                 },
@@ -555,7 +555,7 @@ fun ActionCard(
                 Text(
                     text = title,
                     color = primaryColor.copy(alpha = 0.7f),
-                    fontSize = (11 * fontScale).sp,
+                    fontSize = 11.sp,
                     maxLines = 1
                 )
             }
@@ -563,7 +563,7 @@ fun ActionCard(
                 Text(
                     text = it,
                     color = Color(0xFF0D1B2E),
-                    fontSize = (13 * fontScale).sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1
                 )
@@ -602,7 +602,7 @@ fun MonthlyTrendCard(
                 Text(
                     text = "年度收支趋势",
                     color = Color(0xFF0D1B2E),
-                    fontSize = (15 * fontScale).sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Icon(
@@ -622,13 +622,13 @@ fun MonthlyTrendCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(modifier = Modifier.size((10 * fontScale).dp).background(Color(0xFF4CAF50), CircleShape))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("收入", color = Color(0xFF656D78), fontSize = (10 * fontScale).sp)
+                    Text("收入", color = Color(0xFF656D78), fontSize = 10.sp)
                 }
                 Spacer(modifier = Modifier.width(16.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(modifier = Modifier.size((10 * fontScale).dp).background(Color(0xFF2196F3), CircleShape))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("支出", color = Color(0xFF656D78), fontSize = (10 * fontScale).sp)
+                    Text("支出", color = Color(0xFF656D78), fontSize = 10.sp)
                 }
             }
 
@@ -685,7 +685,7 @@ fun MonthlyTrendCard(
                             Text(
                                 text = data.month,
                                 color = if (isSelected) primaryColor else Color(0xFF656D78),
-                                fontSize = (10 * fontScale).sp,
+                                fontSize = 10.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                 maxLines = 1
                             )
@@ -712,21 +712,21 @@ fun MonthlyTrendCard(
                             Text(
                                 text = data.month,
                                 color = Color(0xFF0D1B2E),
-                                fontSize = (14 * fontScale).sp,
+                                fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold
                             )
                             Row {
                                 Text(
                                     text = "收: ¥${data.income.toInt()}",
                                     color = Color(0xFF4CAF50),
-                                    fontSize = (13 * fontScale).sp,
+                                    fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Text(
                                     text = "支: ¥${data.expense.toInt()}",
                                     color = Color(0xFF2196F3),
-                                    fontSize = (13 * fontScale).sp,
+                                    fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold
                                 )
                             }
@@ -737,7 +737,7 @@ fun MonthlyTrendCard(
                 Text(
                     text = "暂无数据",
                     color = Color(0xFF656D78),
-                    fontSize = (14 * fontScale).sp
+                    fontSize = 14.sp
                 )
             }
         }
@@ -773,7 +773,7 @@ fun CategorySummaryCard(
                 Text(
                     text = "支出分类占比",
                     color = Color(0xFF0D1B2E),
-                    fontSize = (15 * fontScale).sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Icon(
@@ -794,7 +794,7 @@ fun CategorySummaryCard(
                         Text(
                             text = stat.name,
                             color = Color(0xFF656D78),
-                            fontSize = (12 * fontScale).sp,
+                            fontSize = 12.sp,
                             modifier = Modifier.width((50 * fontScale).dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -811,7 +811,7 @@ fun CategorySummaryCard(
                         Text(
                             text = "${(stat.percentage * 100).toInt()}%",
                             color = Color(0xFF0D1B2E),
-                            fontSize = (12 * fontScale).sp,
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -823,7 +823,7 @@ fun CategorySummaryCard(
                 Text(
                     text = "暂无支出数据",
                     color = Color(0xFF656D78),
-                    fontSize = (14 * fontScale).sp
+                    fontSize = 14.sp
                 )
             }
         }
@@ -859,13 +859,13 @@ fun RecentTransactionsCard(
                 Text(
                     text = "最近交易",
                     color = Color(0xFF0D1B2E),
-                    fontSize = (15 * fontScale).sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = "查看更多",
                     color = primaryColor,
-                    fontSize = (12 * fontScale).sp,
+                    fontSize = 12.sp,
                     modifier = Modifier.clickable { }
                 )
             }
@@ -907,20 +907,20 @@ fun RecentTransactionsCard(
                                 Text(
                                     text = transaction.note.takeIf { it.isNotBlank() } ?: "未备注",
                                     color = Color(0xFF0D1B2E),
-                                    fontSize = (13 * fontScale).sp,
+                                    fontSize = 13.sp,
                                     fontWeight = FontWeight.Medium
                                 )
                                 Text(
                                     text = dateFormat.format(Date(transaction.date)),
                                     color = Color(0xFF656D78),
-                                    fontSize = (11 * fontScale).sp
+                                    fontSize = 11.sp
                                 )
                             }
                         }
                         Text(
                             text = "$amountPrefix¥${String.format("%.2f", transaction.amount)}",
                             color = amountColor,
-                            fontSize = (14 * fontScale).sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -932,7 +932,7 @@ fun RecentTransactionsCard(
                 Text(
                     text = "暂无交易记录",
                     color = Color(0xFF656D78),
-                    fontSize = (14 * fontScale).sp
+                    fontSize = 14.sp
                 )
             }
         }
